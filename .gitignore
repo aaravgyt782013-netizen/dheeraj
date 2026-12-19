@@ -1,0 +1,3 @@
+# Tool checkouts/installs (reproducible; not part of the deliverable)
+.rea-tool/
+.rea-cli/

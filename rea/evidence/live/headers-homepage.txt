@@ -1,0 +1,38 @@
+HTTP header capture — https://www.pandexstoragesystems.com/ (via api.hackertarget.com/httpheaders, 2026-12-19T18:41Z)
+
+HTTP/1.1 301 Moved Permanently
+Date: Sat, 19 Dec 2026 18:41:01 GMT
+Content-Type: text/html
+Content-Length: 795
+Connection: keep-alive
+location: https://www.pandexstoragesystems.com/
+platform: hostinger
+panel: hpanel
+content-security-policy: upgrade-insecure-requests
+Age: 2214
+Server: hcdn
+alt-svc: h3=":443"; ma=86400
+x-hcdn-request-id: 639d02eadc0446585b6d441a44bf7fb0-bos-edge12
+x-hcdn-cache-status: EXPIRED
+x-hcdn-upstream-rt: 0.230
+
+HTTP/1.1 200 OK
+Date: Sat, 19 Dec 2026 18:41:02 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Accept-Encoding
+x-powered-by: PHP/8.2.37
+Cache-Control: no-cache, private
+Set-Cookie: XSRF-TOKEN=...; expires=Sat, 19-Dec-2026 20:41:02 GMT; Max-Age=7200; path=/; samesite=lax; secure, beeco_session=...; expires=Sat, 19-Dec-2026 20:41:02 GMT; Max-Age=7200; path=/; httponly; samesite=lax; secure
+Content-Encoding: gzip
+platform: hostinger
+panel: hpanel
+content-security-policy: upgrade-insecure-requests
+Server: hcdn
+alt-svc: h3=":443"; ma=86400
+x-hcdn-request-id: 43b8eda0151f3f9e22a8ca3a534f6a12-bos-edge9
+x-hcdn-cache-status: DYNAMIC
+x-hcdn-upstream-rt: 0.295
+
+(Cookie values elided in this evidence copy; full values observed in the live capture.)

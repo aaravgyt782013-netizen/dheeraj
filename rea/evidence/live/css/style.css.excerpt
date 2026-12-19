@@ -1,0 +1,112 @@
+/*
+ * Evidence file: style.css — EXCERPT (selected regions; full file is 5 capture chunks,
+ * retrievable live from https://www.pandexstoragesystems.com/public/designer/style.css)
+ * Captured live 2026-12-19. Markdown escape sequences reversed. Line joins across
+ * capture chunks are seamless; /.../ comments mark regions omitted between excerpts.
+ */
+
+@import url(https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css);
+h1,h2,h3,h4,h5,h6{font-size: 35px; margin: 0px; padding: 0px; font-weight: 600; font-family: 'Rajdhani', sans-serif;}
+ul{padding: 0px; margin: 0px; list-style-type: none;}
+li{padding: 0px; margin: 0px; font-size: 18px; font-family: 'Rajdhani', sans-serif; color: #333;}
+a{font-size: 18px; font-family: 'Rajdhani', sans-serif;}
+a:hover{text-decoration: none;}
+p{font-size: 16px; padding: 0px; margin: 0px; font-family: 'Rajdhani', sans-serif;}
+body{padding: 0px; margin: 0px; box-sizing: content-box;}
+span{padding: 0px; margin: 0px; font-family: 'Rajdhani', sans-serif;}
+input,textarea,button{font-family: 'Rajdhani', sans-serif;}
+/* Fonts */
+@font-face {font-family: 'FontAwesome'; font-style: normal; font-weight: 400; src: local('FontAwesome'), local('FontAwesome'), url(../fonts/fontawesome-webfont.woff2) format('woff2'); font-display: swap; }
+
+/* ... fennec-nav navigation block (dropdowns #ff926d, uppercase nav items), overlay/overlay-door
+   full-screen menu (Codrops demo code incl. codropsicons @font-face), download_brochure ... */
+
+.overlay { position: fixed; width: 100%; height: 100%; top: 0; left: 0; background: rgba(57,49,133,0.9); z-index: 999; background: url(images/sidemenu-bg.png)repeat; }
+
+/* ... HomeSlider captions, Ken Burns zoom ... */
+.HomeSlider .carousel-item .home-main-slide-all{bottom: 45%;padding: 0; background: #ffffffbf;}
+.HomeSlider .carousel-item .home-main-slide-all h2{position:relative;font-size:60px;font-weight:700;line-height:85px;letter-spacing:-1px;text-align: center; padding: 0 ;margin:0;text-transform: uppercase; color: #333}
+.HomeSlider .carousel-inner .carousel-item > img { -webkit-animation: zoom 15s; animation: zoom 15s;}
+@keyframes zoom {
+from {transform: scale(1, 1); }
+to {transform: scale(1.3, 1.3);}
+}
+
+color{color: #4e67e3;}
+.recycle-today{background: url(images/jainmetal-values-home-bg.png)no-repeat; width: 100%; margin: -145px 0 0 0; position: relative; z-index: 10; background-position: 45% 0%; background-size: cover;}
+.about-fourze{background: url(images/about-img.jpg);}
+.about_inner-content{background: rgba(255, 255, 255, 0.9); padding-bottom: 25px !important;}
+.about-btn a { background: #4e67e3; padding: 12px 25px; transition: 0.5s;}
+.about-btn a:hover {background: #ff8d72;}
+
+/* ... grid figure "effect-sadie" hover tiles (ImageHover.css effect), gfpc world-map marker block ... */
+figure.effect-sadie span { font-size: 24px; background: #4e67e3; padding-left: 15px; padding-right: 15px; top: 40%; position: relative; width: 100%; right: 0;}
+div#owl-demo .owl-buttons{ top: -245px;}
+
+.home-gfpc-sec{padding:50px 0 0; background-size:100% auto;}
+.home-gfpc-header h2{text-align:center;color:#008dd2;font-size:48px;letter-spacing:1px;font-weight: 700;margin:0 0 -80px;}
+.home-gfpc-sec ul.gfp-loc-marks{position:relative;width:100%;height: 340px;margin: 0;padding: 0;background:url(images/gfp-marker-worldmap.png) bottom center no-repeat;background-size:100% auto;}
+/* ... 20 marker pin positions (li:nth-child 1..20) ... */
+
+.some-content{background: #4e67e3}
+.call-to-action_btn a { background: #ff8d72; padding: 12px 25px; transition: 0.5s;}
+.widget span{font-size: 25px;}
+.widget a{color: #000; font-weight: 500; transition: 0.5s;}
+.widget a:hover{padding-left: 5px; color: #4e67e3;}
+.copy-right{background: #4e67e3;}
+.client-with-form{background: url(images/background-img1.jpg);}
+.cover-blue{background-color: #008dd2;}
+.cover-blue-side {padding: 15px; background: #4e67e3; min-height: 200px;}
+div#owl-demo-client .owl-buttons{display: none;}
+
+#toTop { position: fixed; bottom: 65px; right: 25px; cursor: pointer; transition: 0.5s; z-index: 99999;}
+.whats-app-icon img { position: fixed; bottom: 150px; left: 50px; cursor: pointer; transition: 0.5s; z-index: 999; box-shadow: 2px 2px 6px rgb(0 0 0 / 40%); border-radius: 100px;}
+/* Send Enquire */
+.enquiry{position: fixed;z-index: 1000;bottom: 65px;left: 25px;height: 50px;color: #fff;font-size: 18px;text-align: center;text-decoration: none;cursor: pointer;}
+.enquiry i{ float: left;z-index: 999;position: absolute;left: 0;width: 50px;height: 50px;border-radius: 50%; color: #fff;font-size: 24px;line-height: 50px;text-align: center;text-decoration: none;cursor: pointer;background: #ff8d72;transition: 0.5s; box-shadow: 0px 2px 6px rgba(0,0,0,0.4);}
+.enquiry strong{ background-color: #008dd2; line-height:28px;color: #fff;padding: 10px 20px;border-radius: 0 30px 30px 0;height: 45px;float: left;font-size: 15px;margin-top: 3px;margin-left: 35px; box-shadow: 2px 2px 6px rgba(0,0,0,0.4);}
+
+/* Modal Form*/
+.modal-header { padding: 0 15px !important; color: #fff; background-color: #4e67e3; height: 46px;}
+.pac-container { z-index: 100000; }
+.g-recaptcha{transform:scale(0.80);transform-origin:0 0;-webkit-transform-origin:0 0}
+.modal_btn{width:auto; background:#000; padding: 8px 25px; border:none; color:#fff; font-size:14px; border-radius:4px; cursor: pointer; transition: 0.5s;}
+header.fixed {position: fixed; top: 0; background: #fff; z-index: 99; width: 100%;}
+
+/*braedcumb*/
+.braedcumb{padding: 100px 0px 90px 0; background: url(images/common-banner.jpg)no-repeat; background-attachment: fixed; background-size: cover; background-position: 50% 50%;}
+.braedcumb-title h1{font-size: 50px;}
+.color-site { background: #4e67e3;}
+.skin-color { background: #ff8d72;}
+
+/* ... box-listing, product detail boxes, .form (rounded input pill form), blog grid, style-greens-two ... */
+.form{ position: relative; padding: 15px 10px 22px; background-color: #4e67e3; border-radius: 10px; text-align: center;}
+.form .input .inputBox input{ font-weight: 500; width: 100%; height: 50px; background-color: #4e67e3; border: none; outline: none; border-radius: 40px; padding: 5px 15px; border: 1px solid #fff; color: #fff; font-size: 18px;}
+
+/* Call Me */
+.phone_lefts-side { position: relative;}
+.phone_lefts-side a { position: fixed; bottom: 150px; color: white; background-color: #4e67e3; animation: topBottom 4s infinite; z-index: 999; left: 25px; color: white; padding: 9px 16px; border-radius: 50%; font-size: 20px; animation: bounce 4s infinite alternate;}
+.glow { font-size: 80px; color: #fff; text-align: center; -webkit-animation: glow 1s ease-in-out infinite alternate; animation: glow 1s ease-in-out infinite alternate;}
+
+.mobile-three-item li { display: inline-block; margin-right: 0; padding: 5px 0px; width: 48%;}
+.mobile-three-item { text-align: center; position: fixed; z-index: 999; bottom: 0; width: 100%;}
+.mobile-three-item { display: none;}
+.mobile-three-item li:first-child { background-color: #4e67e3;}
+.mobile-three-item li:nth-child(2) { background-color: #64b161;}
+.mobile-three-item li:last-child { background-color: #ff8d72;}
+
+#map frame{width: 100%; height: 300px;}
+
+/*----9-4-25----*/
+.products-details a {
+ color: #212529;
+}
+
+/*
+ * Design tokens observed across the complete file:
+ *   Primary indigo/blue-violet : #4e67e3  (buttons, headers, footers, forms)
+ *   Accent coral               : #ff8d72  (hover states, CTAs), #ff926d (dropdowns, section headings)
+ *   Secondary blue             : #008dd2, #1c5ad6, #0c4fad, #5664ea
+ *   Navy                       : #001f3c, #26397d
+ *   Text                       : #333 / #000 ; body font 'Rajdhani'; blog accents #fcb80b (Josefin Sans in blog)
+ */

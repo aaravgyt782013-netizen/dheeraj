@@ -1,0 +1,40 @@
+# Wayback CDX index excerpts — pandexstoragesystems.com
+# Query 2026-12-19: https://web.archive.org/cdx/search/cdx?url=pandexstoragesystems.com/js/*&fl=original,mimetype&collapse=urlkey
+# (PRE-2024 site assets, apex host)
+http://pandexstoragesystems.com/js/bootstrap.min.js application/javascript
+http://pandexstoragesystems.com/js/jquery.flexisel.js application/javascript
+http://pandexstoragesystems.com/js/jquery.js application/javascript
+http://pandexstoragesystems.com/js/lightbox-plus-jquery.min.js application/javascript
+http://pandexstoragesystems.com/js/myquery.js application/javascript
+http://pandexstoragesystems.com/js/slider/myslider.js application/javascript
+http://pandexstoragesystems.com/js/slider/script.js application/javascript
+
+# Query 2026-12-19: url=pandexstoragesystems.com/css/*
+http://pandexstoragesystems.com/css/bootstrap.css text/css
+http://pandexstoragesystems.com/css/bullet.png image/png
+http://pandexstoragesystems.com/css/flexisel.css text/css
+http://pandexstoragesystems.com/css/font-awesome/css/font-awesome.min.css text/css   (v4.7.0 via ?v=4.7.0)
+http://pandexstoragesystems.com/css/lightbox.css text/css
+http://pandexstoragesystems.com/css/mystyle.css text/css
+http://pandexstoragesystems.com/css/next_photo.png image/png
+http://pandexstoragesystems.com/css/pause.png image/png
+http://pandexstoragesystems.com/css/play.png image/png
+http://pandexstoragesystems.com/css/prev_photo.png image/png
+http://pandexstoragesystems.com/css/style.css text/css
+http://pandexstoragesystems.com/css/triangle.png image/png
+
+# Query 2026-12-19: url=www.pandexstoragesystems.com/public/*  (CURRENT site assets as archived)
+https://www.pandexstoragesystems.com/public/designer/images/catalog.pdf application/pdf
+https://www.pandexstoragesystems.com/public/designer/images/client.pdf application/pdf
+(only the two PDFs are archived under /public/; JS/CSS of the 2024 redesign are not in the archive)
+
+# Observations from the general CDX listing (url=www.pandexstoragesystems.com/*, 400-row sample):
+# - Thousands of city/district pages (/agra, /alwar, /bengaluru, ...) and city+product
+#   combos (/ahmednagar/fifo-racks.html, /azamgarh/slotted-angle-racks.html, ...) —
+#   programmatic location SEO ("doorway") pages. 8 sitemaps enumerate them (lastmod 2024-12-31).
+# - Legacy URL spellings present: /cable_trays.html, /contact_us.html, /cantilever_racks.html
+#   (underscore variants of the current hyphenated URLs).
+# - Soft-catch-all evidence: the crawler recorded
+#   /ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js as text/html — a page on the
+#   site referenced the CDN path as a RELATIVE link (missing scheme/host), and the server
+#   answered with HTML (Laravel catch-all) instead of 404.

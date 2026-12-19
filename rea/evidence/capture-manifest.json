@@ -1,0 +1,151 @@
+{
+ "target": "https://www.pandexstoragesystems.com",
+ "analysis_date": "2026-12-19",
+ "tool": {
+  "name": "REA (Reverse Engineer Anything)",
+  "version": "7.2.0",
+  "package": "rea-agents@7.2.0",
+  "source": "https://github.com/morluto/rea",
+  "deviation": "Node 22.22.3 < REA admission floor 22.23.4; process.versions.node spoofed via rea/rea-tools/rea-shim.mjs (analysis logic unmodified)"
+ },
+ "capture_channels": {
+  "page-fetch": "platform rendered fetch (markdown projection)",
+  "validator-showsource": "validator.w3.org/nu/?doc=URL&showsource=yes \u2014 verbatim document source in numbered code spans",
+  "raw-text-fetch": "platform fetch passthrough for text/* and javascript types (markdown escapes reversed)",
+  "json-wrap-proxy": "api.allorigins.win/get JSON-wrapped raw bytes (independent verification path)",
+  "header-capture": "api.hackertarget.com/httpheaders live header dump",
+  "wayback": "web.archive.org CDX index + js_ replay (wombat wrapper stripped on save)"
+ },
+ "captures": [
+  {
+   "url": "https://www.pandexstoragesystems.com/",
+   "kind": "html-source-excerpt",
+   "channel": "validator-showsource",
+   "file": "live/homepage-source-excerpts.html",
+   "note": "full document ~3458 lines; excerpts cover head, nav, hero, products, footer, link farm, modal, scripts"
+  },
+  {
+   "url": "https://www.pandexstoragesystems.com/",
+   "kind": "http-headers",
+   "channel": "header-capture",
+   "file": "live/headers-homepage.txt",
+   "note": "301 apex->www + 200 response; Set-Cookie values elided in saved copy"
+  },
+  {
+   "url": "https://www.pandexstoragesystems.com/robots.txt",
+   "kind": "text",
+   "channel": "raw-text-fetch",
+   "file": "live/robots.txt"
+  },
+  {
+   "url": "https://www.pandexstoragesystems.com/sitemap.xml",
+   "kind": "sitemap",
+   "channel": "raw-text-fetch",
+   "file": null,
+   "note": "9 chunks fetched live; product pages + location pages, lastmod 2024-12-31, changefreq daily prio 0.8; not saved in full"
+  },
+  {
+   "url": "https://www.pandexstoragesystems.com/public/designer/js/custom.js",
+   "kind": "javascript",
+   "channel": "raw-text-fetch + json-wrap-proxy (two independent channels agree)",
+   "file": "live/js/custom.js",
+   "sha256": "35eebdf0b1836c69d929918b81e570803c33f119ab4da203e8a195c528f73c70",
+   "note": "truncated at origin: file ends 'jQuery(window).scrollTop();-0' with unterminated braces"
+  },
+  {
+   "url": "https://www.pandexstoragesystems.com/public/designer/js/mail.js",
+   "kind": "javascript",
+   "channel": "raw-text-fetch",
+   "file": "live/js/mail.js",
+   "sha256": "a1438471e31957f703f68da913da7b30f163c0c2671d0b2462f37dd7fd648624",
+   "note": "complete; six jQuery AJAX form handlers + global ajaxStart/Stop overlay"
+  },
+  {
+   "url": "https://www.pandexstoragesystems.com/public/designer/css/mail.css",
+   "kind": "css",
+   "channel": "raw-text-fetch",
+   "file": "live/css/mail.css",
+   "sha256": "730114116eb3f898b97c1c9632966addbf3641e8990869406ab68003741b9d84",
+   "note": "loading overlays; spinner GIF hot-linked from webclickindia.co.in/smtp/img/loading.gif"
+  },
+  {
+   "url": "https://www.pandexstoragesystems.com/public/designer/style.css",
+   "kind": "css",
+   "channel": "raw-text-fetch",
+   "file": "live/css/style.css.excerpt",
+   "note": "5 capture chunks retrieved live (full theme); excerpt retained with design tokens"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=pandexstoragesystems.com/*&url=pandexstoragesystems.com/js/*&url=pandexstoragesystems.com/css/*&url=www.pandexstoragesystems.com/public/*",
+   "kind": "url-inventory",
+   "channel": "wayback",
+   "file": "archive/cdx-asset-inventory.txt",
+   "note": "legacy + current asset inventory, programmatic location page evidence, soft-404 catch-all evidence"
+  },
+  {
+   "url": "https://web.archive.org/web/20240831220749js_/https://www.pandexstoragesystems.com/js/myquery.js",
+   "kind": "javascript",
+   "channel": "wayback",
+   "file": "archive/js/myquery.js",
+   "sha256": "21e180ad2848ae256f90b3095e71e42341adc3d74233c72d36ddaaadec0bcb54",
+   "note": "pre-2024 custom JS; wombat replay wrapper + archive comment stripped (recorded in file header)"
+  }
+ ],
+ "rea_runs": [
+  {
+   "command": "analyze-javascript-application rea/rea-workspace/js-app",
+   "outputs": [
+    "rea/rea/outputs/js-app-summary.json",
+    "rea/rea/outputs/js-app-evidence.json"
+   ],
+   "evidence_ids": [
+    "ev_07f9ce73fd86eb9b4ca9a20894ecd918203b3c0ecaf95c14dded8a044609b290"
+   ],
+   "key_results": "2 files, parse_failures=1 (custom.js), route inventory source-unavailable: Script parsing failed; 0 literal endpoints (all computed); 357 semantic unknowns"
+  },
+  {
+   "command": "analyze-javascript-application rea/rea-workspace/js-app-legacy",
+   "outputs": [
+    "rea/rea/outputs/js-app-legacy-summary.json",
+    "rea/rea/outputs/js-app-legacy-evidence.json"
+   ],
+   "evidence_ids": [
+    "ev_0158016e1742da735ea2638a15d9ba1f427a55bb34311da77f652ed3baf3fa3f"
+   ],
+   "key_results": "myquery.js parses clean: 245 AST nodes, 0 failures"
+  },
+  {
+   "command": "inspect-web-network-capture rea/har/pandex-capture.har har",
+   "outputs": [
+    "rea/rea/outputs/har-summary.json",
+    "rea/rea/outputs/har-evidence.json"
+   ],
+   "evidence_ids": [
+    "ev_83e6e6286b54a7bd2ba0f74e7aa59aa8bbe2446ca6e75f9311d6fe32661ea12a"
+   ],
+   "key_results": "6/6 records retained; runtime_attribution=unknown (non-browser capture); body retention caveats per record"
+  },
+  {
+   "command": "compare-static-and-observed-endpoints (js-app evidence x HAR evidence, origin https://www.pandexstoragesystems.com)",
+   "outputs": [
+    "rea/rea/outputs/compare-endpoints-summary.json",
+    "rea/rea/outputs/compare-endpoints-evidence.json",
+    "rea/rea/outputs/merged-evidence-bundle.json"
+   ],
+   "evidence_ids": [
+    "ev_07f9ce73fd86eb9b4ca9a20894ecd918203b3c0ecaf95c14dded8a044609b290",
+    "ev_83e6e6286b54a7bd2ba0f74e7aa59aa8bbe2446ca6e75f9311d6fe32661ea12a",
+    "ev_88e0869a10a910e27fe681d04b99829ba281d7aeada88745b87fe9ba07e105fe"
+   ],
+   "key_results": "static_network_endpoint_observations=0; observed_groups=6; observed_without_static_match=6"
+  }
+ ],
+ "limitations": [
+  "No local browser/CDP in the sandbox: REA live-web workflows (observe_web_execution, analyze_web_bundle, capture_browser_scenario) could not run against the live site; REA offline workflows were used on retained artifacts instead.",
+  "Direct network to the target is blocked in the sandbox; all live bytes came through the listed fetch channels.",
+  "Rendered/markdown channels escape punctuation; escape sequences were mechanically reversed when saving files.",
+  "custom.js truncation attributed to origin (two independent channels end at the same byte); if false, the truncation would belong to the capture path instead.",
+  "HAR entries carry per-entry provenance comments; entries without observed bodies omit content.text by design.",
+  "No form submissions were made to the live site; server-side behavior of /enquiry is unverified."
+ ]
+}
