@@ -33,6 +33,7 @@ function page(title, desc, body, active = "") {
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
+<div class="scroll-progress"></div>
 ${topbar()}
 ${header(active)}
 ${body}
@@ -142,7 +143,7 @@ function footer() {
     </div>
     <div class="footer-bottom">
       <span>© 2026 Pandex Storage Systems Pvt. Ltd. | All Rights Reserved. Website Designed &amp; SEO By Webclick® Digital Pvt. Ltd.</span>
-      <span><a href="https://www.webclickindia.com/" target="_blank" rel="noopener">Website Designing Company India</a></span>
+      <span><a href="admin.html">Admin</a> · <a href="https://www.webclickindia.com/" target="_blank" rel="noopener">Website Designing Company India</a></span>
     </div>
   </div>
 </footer>`;
@@ -242,7 +243,7 @@ function presenceSection() {
 
 function productCard(p, label = "Read more") {
   return `<a class="product-card reveal" href="${p.file}">
-    <div class="thumb"><img src="${p.img}" alt="${esc(p.name)}"></div>
+    <div class="thumb"><img src="${p.img}" alt="${esc(p.name)}"><span class="badge-view">${esc(label)}</span></div>
     <div class="body">
       <h3>${esc(p.name)}</h3>
       <span class="more">${esc(label)}</span>
@@ -270,7 +271,7 @@ function homePage() {
 <section class="hero">
   ${heroSlides}
   <div class="hero-content">
-    <div class="container">
+    <div class="container animate-in">
       <div class="hero-kicker">Manufacturer · Supplier · Exporter</div>
       <h2 id="hero-title">${esc(HERO[0].title)}</h2>
       <p>Your Single Destination For Quality Storage Solutions</p>
@@ -286,6 +287,7 @@ function homePage() {
     <button class="prev" aria-label="Previous slide">‹</button>
     <button class="next" aria-label="Next slide">›</button>
   </div>
+  <div class="hero-progress"></div>
 </section>
 
 <!-- stats -->
@@ -558,6 +560,183 @@ function sitemapPage() {
   );
 }
 
+/* ---------------- admin panel (UI demo) ---------------- */
+function adminPage() {
+  const galleryCount = PRODUCTS.reduce((n, p) => n + p.gallery.length, 0);
+  const productRows = PRODUCTS.map((p, i) => `<tr>
+    <td>${String(i + 1).padStart(2, "0")}</td>
+    <td><strong>${esc(p.name)}</strong></td>
+    <td><code>${esc(p.file)}</code></td>
+    <td>${p.gallery.length} images</td>
+    <td><span class="tag tag-green">● Published</span></td>
+    <td><button class="btn btn-outline btn-sm">Edit</button></td>
+  </tr>`).join("\n          ");
+  const enquiryRows = [
+    ["Rahul Sharma", "rahul.sharma@example.com", "Mobile Compactors", "New", "tag-blue"],
+    ["Priya Patel", "priya.patel@example.com", "Heavy Duty Pallet Racks", "In Progress", "tag-amber"],
+    ["Amit Singh", "amit.singh@example.com", "Slotted Angle Mezzanine Floor", "Replied", "tag-green"],
+    ["Sneha Gupta", "sneha.gupta@example.com", "Cable Trays", "New", "tag-blue"],
+  ].map(([n, e, prod, st, cls]) => `<tr>
+    <td><strong>${n}</strong></td>
+    <td>${e}</td>
+    <td>${prod}</td>
+    <td><span class="tag ${cls}">${st}</span></td>
+    <td>2026-12-19</td>
+    <td><button class="btn btn-outline btn-sm">View</button></td>
+  </tr>`).join("\n          ");
+  const navItems = [["▦", "Dashboard", true], ["◫", "Products", false], ["🖼", "Media Library", false], ["📄", "Pages", false],
+    ["✉", "Enquiries", false], ["🤝", "Clients", false], ["🏅", "Certificates", false], ["⚙", "Settings", false]]
+    .map(([ico, label, active]) => `<button class="admin-nav-item ${active ? "active" : ""}"><span class="ico">${ico}</span> ${label}</button>`).join("\n        ");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Pandex Storage Systems Pvt. Ltd.</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="admin-login-wrap">
+  <div class="admin-brand-panel">
+    <div class="logo-line">
+      <img src="${IMG}/logo.png" alt="Pandex logo">
+      <span class="brand-name" style="color:#fff">Pandex Storage Systems<small style="color:#ffb59e">Admin Panel</small></span>
+    </div>
+    <div>
+      <h1>Manage your storage business in one place.</h1>
+      <p>Products, media, pages, enquiries and certificates — the complete content management experience for Pandex Storage Systems Pvt. Ltd.</p>
+      <ul class="admin-feat">
+        <li><span class="tick">✓</span> Product &amp; gallery management</li>
+        <li><span class="tick">✓</span> Enquiry inbox with status tracking</li>
+        <li><span class="tick">✓</span> Pages, clients &amp; certificates</li>
+        <li><span class="tick">✓</span> Mobile-friendly dashboard</li>
+      </ul>
+    </div>
+    <div class="legal">© 2026 Pandex Storage Systems Pvt. Ltd. — Admin UI demo</div>
+  </div>
+  <div class="admin-form-panel">
+    <div class="admin-login-card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to the admin panel to continue</p>
+      <div class="admin-error"></div>
+      <form id="admin-login-form" novalidate>
+        <div class="admin-field">
+          <label for="admin-email">Email</label>
+          <div class="input-wrap"><input id="admin-email" type="email" name="email" placeholder="admin@pandex.in" autocomplete="username" required></div>
+        </div>
+        <div class="admin-field">
+          <label for="admin-password">Password</label>
+          <div class="input-wrap">
+            <input id="admin-password" type="password" name="password" placeholder="••••••••••••" autocomplete="current-password" required>
+            <button type="button" class="peek">SHOW</button>
+          </div>
+        </div>
+        <div class="admin-remember">
+          <label><input type="checkbox" checked> Remember me</label>
+          <a href="contact-us.html">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+      <div class="admin-hint">
+        <strong>Demo credentials</strong> (front-end UI preview — not a real auth system):<br>
+        Email: <strong>admin@pandex.in</strong> &nbsp;·&nbsp; Password: <strong>Pandex@Admin2026</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="admin-shell" style="display:none">
+  <aside class="admin-sidebar">
+    <div class="logo-line">
+      <img src="${IMG}/logo.png" alt="Pandex logo">
+      <span class="brand-name">Pandex Admin</span>
+    </div>
+    ${navItems}
+    <div class="side-foot">
+      v1.0 · UI demo<br>
+      <button class="btn btn-accent btn-sm admin-logout" data-logout style="margin-top:10px">Log Out</button>
+    </div>
+  </aside>
+  <div class="admin-mobile-overlay"></div>
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <button class="hamb" aria-label="Menu">☰</button>
+      <div class="admin-search"><span>🔍</span><input type="text" placeholder="Search products, enquiries..."></div>
+      <div class="admin-user">
+        <div class="avatar">PA</div>
+        <div class="who"><strong>Pandex Admin</strong><small>Administrator</small></div>
+        <button class="btn btn-outline btn-sm" data-logout>Log out</button>
+      </div>
+    </div>
+    <div class="admin-content">
+      <div class="admin-cards">
+        <div class="admin-stat"><div class="chip-ico">◫</div><div class="num" data-count="${PRODUCTS.length}">0</div><div class="lbl">Products</div></div>
+        <div class="admin-stat"><div class="chip-ico">📄</div><div class="num" data-count="22">0</div><div class="lbl">Pages</div></div>
+        <div class="admin-stat"><div class="chip-ico">🖼</div><div class="num" data-count="${galleryCount}">0</div><div class="lbl">Gallery Images</div></div>
+        <div class="admin-stat"><div class="chip-ico">✉</div><div class="num" data-count="4">0</div><div class="lbl">Open Enquiries</div></div>
+      </div>
+
+      <div class="admin-panel">
+        <div class="panel-head">
+          <h3>Products</h3>
+          <button class="btn btn-primary btn-sm">+ Add Product</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" data-product-table>
+            <thead><tr><th>#</th><th>Product</th><th>Page</th><th>Media</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+          ${productRows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-grid-2">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h3>Recent Enquiries</h3>
+            <span class="tag tag-amber">Sample data</span>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Product</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody>
+          ${enquiryRows}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="admin-panel">
+          <div class="panel-head"><h3>Quick Info</h3></div>
+          <div class="panel-body">
+            <p style="font-size:14px;color:#33465c"><strong>Content status</strong></p>
+            <div class="admin-bar"><i style="width:100%"></i></div>
+            <p class="admin-note">All ${PRODUCTS.length} products · 22 pages · ${galleryCount} gallery images synced from site content.</p>
+            <p style="font-size:14px;color:#33465c;margin-top:18px"><strong>Certificates</strong></p>
+            <div class="admin-bar"><i style="width:100%"></i></div>
+            <p class="admin-note">ISO · NSIC ×2 · MSME ×3 · BIFMA · Client List — all published.</p>
+            <p class="admin-note" style="margin-top:18px">Note: this panel is a <strong>front-end UI demo</strong> on static hosting. The live enquiries feed connects when a form backend is wired.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>`;
+}
+
 /* ---------------- build ---------------- */
 const pages = {
   "index.html": homePage(),
@@ -567,6 +746,7 @@ const pages = {
   "certification.html": certificationPage(),
   "contact-us.html": contactPage(),
   "sitemap.html": sitemapPage(),
+  "admin.html": adminPage(),
 };
 for (const p of PRODUCTS) pages[p.file] = productPage(p);
 
