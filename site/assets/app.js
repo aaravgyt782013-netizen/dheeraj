@@ -198,3 +198,139 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
   }
 })();
+
+/* ==================== v3 features ==================== */
+(function () {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* preloader (once per session) */
+  const pl = document.querySelector(".preloader");
+  if (pl) {
+    if (reduceMotion || sessionStorage.getItem("pandexSeen")) {
+      pl.remove();
+    } else {
+      sessionStorage.setItem("pandexSeen", "1");
+      const hide = () => { pl.classList.add("done"); setTimeout(() => pl.remove(), 600); };
+      window.addEventListener("load", () => setTimeout(hide, 350));
+      setTimeout(hide, 2600); /* fail-safe */
+    }
+  }
+
+  /* dark mode */
+  const themeBtn = document.querySelector(".theme-toggle");
+  function applyTheme(t) {
+    if (t === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      if (themeBtn) themeBtn.textContent = "☀";
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      if (themeBtn) themeBtn.textContent = "☾";
+    }
+  }
+  const savedTheme = localStorage.getItem("pandexTheme");
+  if (savedTheme) applyTheme(savedTheme);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("pandexTheme", next);
+      applyTheme(next);
+    });
+  }
+
+  /* back-to-top progress ring */
+  const ringFg = document.querySelector(".to-top .ring-fg");
+  if (ringFg) {
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? window.scrollY / h : 0;
+      ringFg.style.strokeDashoffset = String(126 * (1 - pct));
+    }, { passive: true });
+  }
+
+  /* magnetic hero buttons (pointer devices) */
+  if (window.matchMedia("(hover:hover)").matches && !reduceMotion) {
+    document.querySelectorAll(".hero-actions .btn").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.28}px)`;
+      });
+      btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+    });
+  }
+
+  /* industry tabs */
+  document.querySelectorAll(".tabs-wrap").forEach((wrap) => {
+    const btns = wrap.querySelectorAll(".tab-btn");
+    const panels = wrap.querySelectorAll(".tab-panel");
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((x) => x.classList.remove("active"));
+      panels.forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      const p = wrap.querySelector(`.tab-panel[data-panel="${b.dataset.tab}"]`);
+      if (p) p.classList.add("active");
+    }));
+  });
+
+  /* ms-track marquee duplication (seamless loop) */
+  document.querySelectorAll(".ms-track").forEach((t) => { t.innerHTML += t.innerHTML; });
+
+  /* FAQ: close others for accordion feel (optional, native details still work) */
+  document.querySelectorAll(".faq-list").forEach((list) => {
+    const items = list.querySelectorAll("details");
+    items.forEach((d) => d.addEventListener("toggle", () => {
+      if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
+    }));
+  });
+
+  /* lightbox for gallery images */
+  const imgs = Array.from(document.querySelectorAll(".gallery-item img"));
+  if (imgs.length) {
+    const lb = document.createElement("div");
+    lb.className = "lb-overlay";
+    lb.innerHTML = '<button class="lb-close" aria-label="Close">×</button><button class="lb-nav lb-prev" aria-label="Previous">‹</button><img alt=""><div class="lb-cap"></div><div class="lb-count"></div><button class="lb-nav lb-next" aria-label="Next">›</button>';
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lb-cap"), lbCount = lb.querySelector(".lb-count");
+    let cur = 0;
+    function open(i) {
+      cur = (i + imgs.length) % imgs.length;
+      const img = imgs[cur];
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || "";
+      const cap = img.closest(".gallery-item")?.querySelector(".cap");
+      lbCap.textContent = cap ? cap.textContent : (img.alt || "");
+      lbCount.textContent = (cur + 1) + " / " + imgs.length;
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function close() { lb.classList.remove("open"); document.body.style.overflow = ""; }
+    imgs.forEach((img, i) => {
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => open(i));
+    });
+    lb.querySelector(".lb-close").addEventListener("click", close);
+    lb.querySelector(".lb-prev").addEventListener("click", () => open(cur - 1));
+    lb.querySelector(".lb-next").addEventListener("click", () => open(cur + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") open(cur - 1);
+      if (e.key === "ArrowRight") open(cur + 1);
+    });
+  }
+
+  /* contact page: pre-fill from Shelf Planner */
+  const params = new URLSearchParams(location.search);
+  if (params.get("setup") && document.querySelector("form.enquiry-form")) {
+    const summary = params.get("setup");
+    const form = document.querySelector(".form-card form.enquiry-form") || document.querySelector("form.enquiry-form");
+    const note = document.createElement("div");
+    note.className = "form-success show";
+    note.textContent = "Shelf Planner setup loaded: " + summary;
+    form.parentElement.insertBefore(note, form);
+    const msg = form.querySelector("[name=message]");
+    if (msg) msg.value = "Hello, I would like a quotation for this shelving setup: " + summary;
+  }
+})();

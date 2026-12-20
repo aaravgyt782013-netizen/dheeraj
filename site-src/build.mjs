@@ -19,7 +19,7 @@ mkdirSync(join(OUT, "assets"), { recursive: true });
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const telHref = (n) => "tel:" + n.replace(/[^0-9+]/g, "");
 
-function page(title, desc, body, active = "") {
+function page(title, desc, body, active = "", headExtra = "", extraScripts = "") {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,8 +31,10 @@ function page(title, desc, body, active = "") {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+${headExtra}
 </head>
 <body>
+<div class="preloader"><div class="pl-mark">PANDEX</div><div class="pl-bar"><i></i></div></div>
 <div class="scroll-progress"></div>
 ${topbar()}
 ${header(active)}
@@ -40,7 +42,7 @@ ${body}
 ${footer()}
 ${floatWidgets()}
 ${quoteModal()}
-<script src="assets/app.js"></script>
+<script src="assets/app.js"></script>${extraScripts}
 </body>
 </html>`;
 }
@@ -86,7 +88,9 @@ function header(active) {
       <a href="contact-us.html" class="${active === "contact" ? "active" : ""}">Contact Us</a>
     </nav>
     <div class="header-cta">
+      <a class="btn btn-outline" href="shelf-planner.html">Shelf Planner</a>
       <a class="btn btn-primary" href="contact-us.html">Get In Touch</a>
+      <button class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
       <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -95,6 +99,7 @@ function header(active) {
   <div class="panel">
     <button class="mclose" style="float:right;border:0;background:none;font-size:26px;cursor:pointer">×</button>
     <a href="index.html">Home</a>
+    <a href="shelf-planner.html">Shelf Planner</a>
     <a href="about-us.html">About Us</a>
     <a href="our-products.html">Our Products</a>
     <div class="sub">${PRODUCTS.map((p) => `<a href="${p.file}">${esc(p.name)}</a>`).join("")}</div>
@@ -108,7 +113,7 @@ function header(active) {
 
 function footer() {
   const quickLinks = [["index.html", "Home"], ["about-us.html", "About Us"], ["our-products.html", "Our Products"],
-    ["clients.html", "Clients"], ["certification.html", "Certification"], ["contact-us.html", "Contact Us"], ["sitemap.html", "Sitemap"]]
+    ["shelf-planner.html", "Shelf Planner"], ["clients.html", "Clients"], ["certification.html", "Certification"], ["contact-us.html", "Contact Us"], ["sitemap.html", "Sitemap"]]
     .map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("\n          ");
   const productLinks = PRODUCTS.slice(0, 7).map((p) => `<li><a href="${p.file}">${esc(p.name)}</a></li>`).join("\n          ");
   return `<!-- footer -->
@@ -156,7 +161,7 @@ function floatWidgets() {
   <a class="float-btn float-wa" href="${esc(SITE.whatsapp)}" title="WhatsApp" target="_blank" rel="noopener">💬</a>
   <a class="float-btn float-enq" href="contact-us.html" title="Enquiry">✉</a>
 </div>
-<button class="to-top" title="Back to top">↑</button>
+<button class="to-top" title="Back to top"><svg viewBox="0 0 48 48"><circle class="ring-bg" cx="24" cy="24" r="20"/><circle class="ring-fg" cx="24" cy="24" r="20"/></svg><span>↑</span></button>
 <div class="mobile-bar">
   <a class="b1" href="${telHref(SITE.phone)}">Call Now</a>
   <a class="b2" href="contact-us.html">Enquiry</a>
@@ -241,6 +246,54 @@ function presenceSection() {
 </section>`;
 }
 
+const FAQS = [
+  ["What types of storage systems do Pandex manufacture?",
+   "We manufacture heavy duty 2-Tiers/3-Tiers slotted angle storage systems, heavy duty mezzanine floors, heavy duty industrial sheds, pallet racks, cable trays, library stacks, plastic bins and drawers and all related accessories for all sections of industries."],
+  ["Can I get a customised shelving configuration?",
+   "Yes — our systems are engineered to fit more storage in your available floor area, with adjustable shelf spacing and flexible configurations. Share your requirements through the Quick Enquiry form or design a starting setup with our Shelf Planner."],
+  ["Which industries do you serve?",
+   "Our satisfied customers include AIR FORCE, C.P.W.D., Sahara Airlines, Eicher Tractors, Sumi Motherson Group, Indian Oil, Emami Ltd, GKN Driveline and many more across government, automotive, telecom, pharma, retail, logistics and hospitality sectors."],
+  ["Where do you supply and install?",
+   "We supply across India — Delhi NCR, Mumbai, Chennai, Baddi, Jaipur, Haridwar, Mundra Port and many more locations. Our manufacturing units are in Shahdara, Delhi, with a new production unit coming up at Industrial Area, Alwar (Rajasthan)."],
+  ["How can I request a quotation?",
+   `Call ${SITE.phone}, email ${SITE.email}, or send your requirements through our contact form — our team will get back to you shortly.`],
+  ["Is there a product catalogue?",
+   "Yes — you can download our E-Catalogue and Client List from the top of any page, or browse every product with photos on the Our Products page."]
+];
+
+function faqSection() {
+  return `<!-- FAQ -->
+<section class="section">
+  <div class="container layout-2">
+    <div class="reveal">
+      <span class="kicker">FAQ</span>
+      <h2 class="section-title" style="font-size:clamp(26px,3vw,36px)">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        ${FAQS.map(([q, a], i) => `<details class="faq-item"${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n        ")}
+      </div>
+    </div>
+    <div class="side-card reveal">
+      <h3>Still have questions?</h3>
+      <p style="color:var(--muted);font-size:15px;margin-bottom:18px">Talk to our experts — we are happy to help with any requirement.</p>
+      <a class="btn btn-primary" href="tel:${SITE.phones[0].replace(/[^0-9+]/g, "")}" style="width:100%;justify-content:center">Call ${SITE.phones[0]}</a>
+      <a class="btn btn-outline" href="mailto:${esc(SITE.email)}" style="width:100%;justify-content:center;margin-top:10px">Email Us</a>
+    </div>
+  </div>
+</section>`;
+}
+
+function faqJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map(([q, a]) => ({
+      "@type": "Question", name: q,
+      acceptedAnswer: { "@type": "Answer", text: a }
+    }))
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
 function productCard(p, label = "Read more") {
   return `<a class="product-card reveal" href="${p.file}">
     <div class="thumb"><img src="${p.img}" alt="${esc(p.name)}"><span class="badge-view">${esc(label)}</span></div>
@@ -302,6 +355,14 @@ function homePage() {
   </div>
 </section>
 
+<!-- marquee strip -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="ms-track">
+    <span>Storage Racks</span><i>◆</i><span>Mezzanine Floors</span><i>◆</i><span>Shelving Systems</span><i>◆</i><span>Pallet Racking</span><i>◆</i><span>Bins &amp; Lockers</span><i>◆</i><span>Cable Trays</span><i>◆</i>
+    <span>Storage Racks</span><i>◆</i><span>Mezzanine Floors</span><i>◆</i><span>Shelving Systems</span><i>◆</i><span>Pallet Racking</span><i>◆</i><span>Bins &amp; Lockers</span><i>◆</i><span>Cable Trays</span><i>◆</i>
+  </div>
+</div>
+
 <!-- welcome -->
 <section class="section">
   <div class="container about-grid">
@@ -319,7 +380,7 @@ function homePage() {
 </section>
 
 <!-- features -->
-<section class="section" style="background:#fff">
+<section class="section section-white">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px">
       <span class="kicker" style="justify-content:center">Why Choose Us</span>
@@ -349,8 +410,109 @@ function homePage() {
   </div>
 </section>
 
+<!-- shelf planner promo -->
+<section class="section-sm">
+  <div class="container">
+    <div class="planner-promo reveal">
+      <div>
+        <span class="kicker" style="color:#ffd9cd">Interactive Tool</span>
+        <h2>Design Your Shelving in Seconds</h2>
+        <p>Choose your rack type, set the exact dimensions and shelf levels, watch a live preview update as you go — then send the setup straight to our experts for a quotation.</p>
+        <a class="btn btn-accent" href="shelf-planner.html">Open Shelf Planner</a>
+      </div>
+      <div class="pp-visual" aria-hidden="true">
+        <svg viewBox="0 0 340 240" width="340" height="240">
+          <rect x="40" y="20" width="12" height="196" rx="3" fill="#8fb0ff"/>
+          <rect x="288" y="20" width="12" height="196" rx="3" fill="#8fb0ff"/>
+          <rect x="40" y="204" width="260" height="12" rx="3" fill="#6c8fff"/>
+          <rect x="52" y="52" width="236" height="11" rx="3" fill="#fff" opacity=".95"/>
+          <rect x="52" y="102" width="236" height="11" rx="3" fill="#fff" opacity=".95"/>
+          <rect x="52" y="152" width="236" height="11" rx="3" fill="#fff" opacity=".95"/>
+          <rect x="76" y="28" width="58" height="24" rx="4" fill="#ff9d80"/>
+          <rect x="152" y="28" width="58" height="24" rx="4" fill="#ffd28f"/>
+          <rect x="118" y="78" width="58" height="24" rx="4" fill="#a5e8c6"/>
+          <rect x="196" y="128" width="58" height="24" rx="4" fill="#ffd28f"/>
+          <rect x="96" y="170" width="58" height="34" rx="4" fill="#ff9d80"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- industries -->
+<section class="section section-white">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Industries We Serve</span>
+      <h2 class="section-title">Storage Solutions for Every Industry</h2>
+      <p class="section-lead">Decades of installations across India's busiest warehouses, factories, institutions and stores.</p>
+    </div>
+    <div class="tabs-wrap">
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="warehouse">Warehouse &amp; Logistics</button>
+        <button class="tab-btn" data-tab="automotive">Automotive &amp; Engineering</button>
+        <button class="tab-btn" data-tab="pharma">Pharma &amp; Chemicals</button>
+        <button class="tab-btn" data-tab="retail">Retail &amp; E-Commerce</button>
+        <button class="tab-btn" data-tab="office">Offices &amp; Institutions</button>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel active" data-panel="warehouse">
+          <h3>High-density storage for fast-moving inventory</h3>
+          <p>Heavy duty pallet racking, drive-in and FIFO systems engineered for forklift operations, bulk storage and dispatch-ready organisation.</p>
+          <div class="tab-links">
+            <a href="heavy-duty-pallet-racks.html">Heavy Duty Pallet Racks</a>
+            <a href="drive-in-racking.html">Drive in Racking</a>
+            <a href="fifo-racks.html">Fifo Racks</a>
+            <a href="long-span-racks.html">Long Span Racks</a>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="automotive">
+          <h3>Robust racking for parts, tools and components</h3>
+          <p>Slotted angle racks, cantilever racks and metal bins keep heavy components sorted, accessible and safe on the shop floor.</p>
+          <div class="tab-links">
+            <a href="slotted-angle-racks.html">Slotted Angle Racks</a>
+            <a href="cantilever-racks.html">Cantilever Racks</a>
+            <a href="metal-bins.html">Metal Bins</a>
+            <a href="metal-pallets.html">Metal Pallets</a>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="pharma">
+          <h3>Clean, organised storage with maximum space use</h3>
+          <p>Mobile compactors and sealed bins help maintain orderly, space-efficient storage for sensitive inventory and records.</p>
+          <div class="tab-links">
+            <a href="mobile-compactors.html">Mobile Compactors</a>
+            <a href="metal-bins.html">Metal Bins</a>
+            <a href="fifo-racks.html">Fifo Racks</a>
+            <a href="plastic-bins.html">Plastic Bins</a>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="retail">
+          <h3>Backroom and stockroom shelving that scales</h3>
+          <p>Long span shelving and bins keep fast-selling stock easy to find, quick to count and simple to replenish.</p>
+          <div class="tab-links">
+            <a href="long-span-racks.html">Long Span Racks</a>
+            <a href="plastic-bins.html">Plastic Bins</a>
+            <a href="slotted-angle-racks.html">Slotted Angle Racks</a>
+            <a href="slotted-angle-multi-level-racking.html">Multi Level Racking</a>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="office">
+          <h3>Archives, records and multi-level storage</h3>
+          <p>Mezzanine floors, multi-level racking and cable trays turn offices, libraries and institutions into organised, space-smart workplaces.</p>
+          <div class="tab-links">
+            <a href="modular-mezzanine-floor.html">Modular Mezzanine Floor</a>
+            <a href="slotted-angle-multi-level-racking.html">Slotted Angle Multi Level Racking</a>
+            <a href="cable-trays.html">Cable Trays</a>
+            <a href="mobile-compactors.html">Mobile Compactors</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- testimonials -->
-<section class="section" style="background:#fff">
+<section class="section section-white">
   <div class="container">
     <div style="text-align:center;margin-bottom:48px">
       <span class="kicker" style="justify-content:center">Testimonials</span>
@@ -376,6 +538,24 @@ function homePage() {
     </div>
     ${homeMarquee()}
     <div style="text-align:center;margin-top:34px"><a class="btn btn-outline" href="clients.html">View All Clients</a></div>
+  </div>
+</section>
+
+<!-- process timeline -->
+<section class="section section-white">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">How We Work</span>
+      <h2 class="section-title">From Requirement to Installation</h2>
+      <p class="section-lead">A proven five-step process refined across five decades of storage projects.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-step reveal"><div class="tl-dot">1</div><h3>Consultation</h3><p>Share your space, inventory and workflow requirements with our experts.</p></div>
+      <div class="tl-step reveal"><div class="tl-dot">2</div><h3>Site Study &amp; Design</h3><p>Our team studies your floor plan and proposes the right racking configuration.</p></div>
+      <div class="tl-step reveal"><div class="tl-dot">3</div><h3>Manufacturing</h3><p>Units are fabricated at our Delhi plant with in-house paint booth, ovens and R&amp;D support.</p></div>
+      <div class="tl-step reveal"><div class="tl-dot">4</div><h3>Installation</h3><p>Professional on-site installation with minimal disruption to your operations.</p></div>
+      <div class="tl-step reveal"><div class="tl-dot">5</div><h3>After-Sales Support</h3><p>Long-lasting free service for all our valuable clients.</p></div>
+    </div>
   </div>
 </section>
 
@@ -531,15 +711,17 @@ function contactPage() {
     ${awardBlock()}
   </div>
 </section>
+${faqSection()}
 ${presenceSection()}`,
-    "contact"
+    "contact",
+    faqJsonLd()
   );
 }
 
 function sitemapPage() {
   const links = [
     ["index.html", "Home"], ["about-us.html", "About Us"], ["our-products.html", "Our Products"],
-    ["clients.html", "Clients"], ["certification.html", "Certification"], ["contact-us.html", "Contact Us"],
+    ["shelf-planner.html", "Shelf Planner"], ["clients.html", "Clients"], ["certification.html", "Certification"], ["contact-us.html", "Contact Us"],
     ...PRODUCTS.map((p) => [p.file, p.name]),
   ];
   return page(
@@ -557,6 +739,75 @@ function sitemapPage() {
   </div>
 </section>`,
     ""
+  );
+}
+
+/* ---------------- shelf planner ---------------- */
+function shelfPlannerPage() {
+  return page(
+    "Shelf Planner — Pandex Storage Systems Pvt. Ltd.",
+    "Design your custom shelving or racking setup with the interactive Pandex Shelf Planner — pick a rack type, set dimensions and shelf levels, see a live preview and request a quote.",
+    `${pageHero("Shelf Planner", "Shelf Planner")}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Interactive Tool</span>
+      <h2 class="section-title">Build Your Shelf, See It Live</h2>
+      <p class="section-lead">Set the rack type, dimensions and shelf levels — the preview and capacity estimate update instantly.</p>
+    </div>
+    <div class="planner-grid">
+      <div class="side-card reveal planner-controls">
+        <h3>Configuration</h3>
+        <div class="preset-row">
+          <button class="chip preset" data-preset="home" type="button">Home Garage</button>
+          <button class="chip preset" data-preset="warehouse" type="button">Warehouse</button>
+          <button class="chip preset" data-preset="office" type="button">Office Archive</button>
+          <button class="chip preset" data-preset="retail" type="button">Retail Backroom</button>
+          <button class="chip preset" data-preset="fifo" type="button">Industrial FIFO</button>
+        </div>
+        <div class="form-group" style="margin:20px 0">
+          <label for="pl-type">Rack Type</label>
+          <select id="pl-type">
+            <option value="slotted-angle-racks.html|Slotted Angle Racks|Adjustable, economical shelving for light to medium loads">Slotted Angle Racks</option>
+            <option value="long-span-racks.html|Long Span Racks|Wide-span shelving for bulky items and cartons">Long Span Racks</option>
+            <option value="heavy-duty-pallet-racks.html|Heavy Duty Pallet Racks|Forklift-friendly racking for heavy palletised loads">Heavy Duty Pallet Racks</option>
+            <option value="fifo-racks.html|Fifo Racks|Gravity-fed flow racking for first-in-first-out stock">Fifo Racks</option>
+            <option value="cantilever-racks.html|Cantilever Racks|Open-front storage for pipes, timber and long goods">Cantilever Racks</option>
+            <option value="modular-mezzanine-floor.html|Modular Mezzanine Floor|Double your floor area with an elevated platform">Modular Mezzanine Floor</option>
+          </select>
+        </div>
+        <div class="slider-row"><label>Width <output id="pl-w-val">1800 mm</output></label><input type="range" id="pl-w" min="600" max="3000" step="100" value="1800"></div>
+        <div class="slider-row"><label>Height <output id="pl-h-val">2400 mm</output></label><input type="range" id="pl-h" min="900" max="6000" step="100" value="2400"></div>
+        <div class="slider-row"><label>Depth <output id="pl-d-val">600 mm</output></label><input type="range" id="pl-d" min="300" max="1200" step="50" value="600"></div>
+        <div class="slider-row"><label>Shelf Levels <output id="pl-l-val">4</output></label><input type="range" id="pl-l" min="2" max="8" step="1" value="4"></div>
+        <div class="slider-row"><label>Load per Shelf <output id="pl-load-val">200 kg</output></label><input type="range" id="pl-load" min="50" max="1000" step="50" value="200"></div>
+      </div>
+      <div class="planner-stage reveal">
+        <div class="planner-canvas"><svg id="pl-svg" viewBox="0 0 640 430" role="img" aria-label="Live shelving preview"></svg></div>
+        <div class="planner-summary">
+          <div class="ps-item"><div class="num" id="ps-cap">800</div><div class="lbl">Total Capacity (kg)</div></div>
+          <div class="ps-item"><div class="num" id="ps-area">4.3</div><div class="lbl">Shelf Surface (m²)</div></div>
+          <div class="ps-item"><div class="num" id="ps-foot">1.1</div><div class="lbl">Floor Footprint (m²)</div></div>
+          <div class="ps-item"><div class="num" id="ps-levels">4</div><div class="lbl">Shelf Levels</div></div>
+        </div>
+        <div class="planner-cta">
+          <div>
+            <strong id="pl-match-name">Slotted Angle Racks</strong>
+            <p class="form-note" id="pl-match-desc">Adjustable, economical shelving for light to medium loads</p>
+          </div>
+          <div class="planner-cta-btns">
+            <a class="btn btn-outline" id="pl-view" href="slotted-angle-racks.html">View Product</a>
+            <a class="btn btn-accent" id="pl-quote" href="contact-us.html">Get a Quote for this Setup</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+${ctaBand()}`,
+    "",
+    "",
+    `<script src="assets/planner.js"></script>`
   );
 }
 
@@ -746,6 +997,7 @@ const pages = {
   "certification.html": certificationPage(),
   "contact-us.html": contactPage(),
   "sitemap.html": sitemapPage(),
+  "shelf-planner.html": shelfPlannerPage(),
   "admin.html": adminPage(),
 };
 for (const p of PRODUCTS) pages[p.file] = productPage(p);
